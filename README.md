@@ -24,7 +24,7 @@ Check on it over SSH:
 
 ```bash
 docker ps        # confirm the Aerem-node container is running
-docker logs -f <container_name>   # follow its logs
+docker logs -f aerem   # follow its logs
 ```
 
 ## Supported Devices
