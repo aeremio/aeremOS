@@ -57,7 +57,7 @@ All devices ship with the following default SSH login:
 ## Requirements
  
 - Host PC running Linux, macOS, or Windows
-- microSD card (8GB minimum) for SD-boot devices
+- microSD card for SD-boot devices: **32GB minimum, High Endurance, 80 MB/s+ write speed** (smaller or slower cards may fail to boot or wear out quickly under Docker/database writes)
 - USB-A to USB-C (or applicable) cable for eMMC flashing
 - [balenaEtcher](https://etcher.balena.io/) or `dd` for writing SD images
 - [RKDeveloptool](https://github.com/rockchip-linux/rkdeveloptool) for eMMC flashing
