@@ -108,8 +108,6 @@ There are two (atleast) versions of this board. The one with integrated Lora car
 ### Device not detected by the flashing tool
 - Repeat the RESET-button procedure.
 - Use a known-good micro USB **data** cable (some cables are power-only).
-- There are two micro USB ports on the board — make sure you're using the one labeled **FLASH USB**.
-- Make sure no SD card is inserted.
 - Confirm the device is powered.
 - If none of the above works, try the [Force Maskrom Mode](#force-maskrom-mode) method below.
 
