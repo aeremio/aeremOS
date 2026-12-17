@@ -129,11 +129,31 @@ EXTLINUX_DST="/mnt/dst_boot/extlinux/extlinux.conf"
 if [[ -f "$EXTLINUX_DST" ]]; then
     echo "Patching $EXTLINUX_DST: root= -> ${DST_P2}"
     sed -i "s|root=/dev/mmcblk[0-9]\+p2|root=${DST_P2}|" "$EXTLINUX_DST"
-    sed -i "s|loglevel=1|loglevel=8|" "$EXTLINUX_DST"
-    echo "--- resulting cmdline ---"
-    grep '^cmdline=' "$EXTLINUX_DST"
+    echo "--- resulting root= line ---"
+    if ! grep "root=${DST_P2}" "$EXTLINUX_DST"; then
+        echo "WARNING: root=${DST_P2} not found in $EXTLINUX_DST — check it manually, eMMC boot will likely fail." >&2
+    fi
 else
     echo "WARNING: $EXTLINUX_DST not found — root path NOT patched, eMMC boot will fail." >&2
+fi
+
+# --- 5. Fix fstab: both eMMC partitions have new UUIDs (also covers device path entries) ---
+FSTAB="/mnt/dst_root/etc/fstab"
+if [[ -f "$FSTAB" ]]; then
+    SRC_BOOT_UUID=$(blkid -s UUID -o value "${SRC}p1")
+    SRC_ROOT_UUID=$(blkid -s UUID -o value "${SRC}p2")
+    NEW_BOOT_UUID=$(blkid -s UUID -o value "$DST_P1")
+    NEW_ROOT_UUID=$(blkid -s UUID -o value "$DST_P2")
+    sed -i \
+        -e "s|UUID=${SRC_BOOT_UUID}|UUID=${NEW_BOOT_UUID}|g" \
+        -e "s|UUID=${SRC_ROOT_UUID}|UUID=${NEW_ROOT_UUID}|g" \
+        -e "s|^${SRC}p|${DST}p|" \
+        "$FSTAB"
+    echo "--- Updated fstab ---"
+    cat "$FSTAB"
+    echo "---------------------"
+else
+    echo "WARNING: $FSTAB not found — fstab NOT updated." >&2
 fi
 
 umount /mnt/src_boot /mnt/dst_boot /mnt/dst_root
