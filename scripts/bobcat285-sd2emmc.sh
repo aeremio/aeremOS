@@ -8,7 +8,7 @@ DST="/dev/mmcblk1"   # eMMC (target)
 
 # Custom u-boot image (fallback bootcmd baked in) — downloaded and flashed to p1 instead of
 # cloning the SD's copy.
-UBOOT_IMG_URL="https://github.com/sicXnull/Debian-Helium-Miners/raw/refs/heads/main/loader-files/uboot.img"
+UBOOT_IMG_URL="https://github.com/aeremio/aeremOS/raw/refs/heads/main/loader-files/uboot.img"
 UBOOT_IMG_PATH="/tmp/uboot.img"
 
 # Partition names to match by (structure, not values, is assumed stable across units)
