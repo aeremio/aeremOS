@@ -6,7 +6,7 @@ This guide walks through cloning a running SD card install to the onboard eMMC o
 
 - Rock Pi 4B with a bootable SD card already running
 - Network access to the board
-- eMMC module installed on the board and smaller than (or equal to) the used space on the SD card's rootfs
+- eMMC module installed on the board and larger than the used space on the SD card's rootfs (it can be smaller than the SD card itself)
 
 ## 1. Boot from the SD card
 
@@ -23,25 +23,19 @@ Default credentials:
 - **Username:** `root`
 - **Password:** `1234`
 
-## 3. Install required tools
-
-```bash
-apt update && apt install -y dosfstools
-```
-
-## 4. Download the clone script
+## 3. Download the clone script
 
 ```bash
 wget https://raw.githubusercontent.com/aeremio/aeremOS/refs/heads/main/scripts/rockpi-sd2emmc.sh
 ```
 
-## 5. Make it executable
+## 4. Make it executable
 
 ```bash
 chmod +x rockpi-sd2emmc.sh
 ```
 
-## 6. Run the script
+## 5. Run the script
 
 ```bash
 ./rockpi-sd2emmc.sh
@@ -49,10 +43,11 @@ chmod +x rockpi-sd2emmc.sh
 
 The script will:
 
-1. Verify you're booted from the SD card (`/dev/mmcblk1`) and that the eMMC (`/dev/mmcblk0`) is present and unmounted.
-2. Check that the eMMC has enough free space for the current rootfs usage.
-3. Print the detected SD card and eMMC sizes, plus the boot partition layout, for review.
-4. Prompt for confirmation before touching the eMMC:
+1. Install the required tools (`dosfstools`) via `apt`.
+2. Verify you're booted from the SD card (`/dev/mmcblk1`) and that the eMMC (`/dev/mmcblk0`) is present and unmounted.
+3. Check that the eMMC has enough free space for the current rootfs usage.
+4. Print the detected SD card and eMMC sizes, plus the boot partition layout, for review.
+5. Prompt for confirmation before touching the eMMC:
 
    ```
    This will ERASE /dev/mmcblk0. Type 'yes' to continue:
@@ -60,8 +55,8 @@ The script will:
 
    Type **`yes`** and press Enter to proceed.
 
-5. Copy the idbloader/U-Boot area, partition the eMMC, format boot and root partitions, and `rsync` both filesystems over.
-6. Update UUIDs in `extlinux.conf` and `fstab` on the eMMC so it boots correctly on its own.
+6. Copy the idbloader/U-Boot area, partition the eMMC, format boot and root partitions, and `rsync` both filesystems over.
+7. Update UUIDs in `extlinux.conf` and/or `uEnv.txt` (whichever is present) and `fstab` on the eMMC so it boots correctly on its own.
 
 Wait for the script to finish — it prints progress for each copy step and ends with:
 
@@ -70,7 +65,7 @@ Done. Remove SD card and power-cycle to boot from eMMC.
 (RK3399 boot ROM checks SD before eMMC — pull the card to actually test eMMC boot.)
 ```
 
-## 7. Boot from eMMC
+## 6. Boot from eMMC
 
 Power off the board, **remove the SD card**, then power it back on. The RK3399 boot ROM checks the SD card slot before eMMC, so the card must be physically removed to test/confirm an eMMC boot.
 
