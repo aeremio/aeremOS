@@ -3,6 +3,10 @@
 # GPT layout: p1=uboot(raw,4M) p2=skyboot(vfat,512M) p3=update/rootfs(ext4,rest)
 set -euo pipefail
 
+if [[ $EUID -ne 0 ]]; then
+    echo "Must run as root" >&2; exit 1
+fi
+
 SRC="/dev/mmcblk0"   # SD card (booted from this)
 DST="/dev/mmcblk1"   # eMMC (target)
 
@@ -49,10 +53,6 @@ echo "Source partition table (read from $SRC):"
 echo "  $P1_NAME:   start=$P1_START size=$P1_SIZE type=$P1_TYPE"
 echo "  $P2_NAME: start=$P2_START size=$P2_SIZE type=$P2_TYPE"
 echo "  $P3_NAME:   start=$P3_START type=$P3_TYPE (size on eMMC computed to fill remaining space)"
-
-if [[ $EUID -ne 0 ]]; then
-    echo "Must run as root" >&2; exit 1
-fi
 
 # Ensure required tools are installed (mkimage, sgdisk, mkfs.vfat/fsck.vfat, mkfs.ext4, rsync)
 declare -A REQUIRED_PKGS=(
@@ -153,10 +153,27 @@ rsync -aHAX --numeric-ids --info=progress2 \
     --exclude={"/dev/*","/proc/*","/sys/*","/tmp/*","/run/*","/mnt/*","/media/*","/lost+found"} \
     / /mnt/dst_root/
 
-# Boot partition (p1, p2) is a byte-for-byte clone of the SD card. The only content change
-# needed — confirmed by manual serial testing — is redirecting the two "load mmc 1:2" references
-# in boot.cmd to "load mmc 0:2" (eMMC). Everything else (bootargs, root=/dev/mmcblk0p3, addresses)
-# is left exactly as-is; testing confirmed those work unmodified once the device index is fixed.
+# mkfs gave p3 a new UUID, so point the eMMC's fstab at it. Also covers entries that use
+# device paths instead of UUIDs. p2 is a raw copy, so its UUID is unchanged.
+FSTAB="/mnt/dst_root/etc/fstab"
+if [[ -f "$FSTAB" ]]; then
+    SRC_ROOT_UUID=$(blkid -s UUID -o value "${SRC}p3")
+    NEW_ROOT_UUID=$(blkid -s UUID -o value "$DST_P3")
+    sed -i \
+        -e "s|UUID=${SRC_ROOT_UUID}|UUID=${NEW_ROOT_UUID}|g" \
+        -e "s|^${SRC}p|${DST}p|" \
+        "$FSTAB"
+    echo "--- Updated fstab ---"
+    cat "$FSTAB"
+    echo "---------------------"
+else
+    echo "WARNING: $FSTAB not found — fstab NOT updated." >&2
+fi
+
+# p2 is a byte-for-byte clone of the SD card's boot partition. Two changes are needed in boot.cmd:
+# the "load mmc 1:2" references become "load mmc 0:2" (eMMC, U-Boot numbering), and
+# root=/dev/mmcblk0p3 becomes root=/dev/mmcblk1p3 (eMMC, Linux numbering).
+# Everything else (other bootargs, addresses) is left as-is.
 mkdir -p /mnt/dst_boot
 mount "$DST_P2" /mnt/dst_boot
 
