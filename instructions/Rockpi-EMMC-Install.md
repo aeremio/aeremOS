@@ -32,7 +32,7 @@ apt update && apt install -y dosfstools
 ## 4. Download the clone script
 
 ```bash
-wget https://raw.githubusercontent.com/sicXnull/Debian-Helium-Miners/refs/heads/main/scripts/rockpi-sd2emmc.sh
+wget https://raw.githubusercontent.com/aeremio/aeremOS/refs/heads/main/scripts/rockpi-sd2emmc.sh
 ```
 
 ## 5. Make it executable
