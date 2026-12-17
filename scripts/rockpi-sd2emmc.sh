@@ -11,6 +11,9 @@ if [[ $EUID -ne 0 ]]; then
     exit 1
 fi
 
+# mkfs.vfat is needed if the boot partition is FAT
+apt update && apt install -y dosfstools
+
 ROOT_DEV=$(findmnt -n -o SOURCE / | sed 's/p\?[0-9]*$//')
 if [[ "$ROOT_DEV" != "$SRC" ]]; then
     echo "ERROR: root ($ROOT_DEV) doesn't match expected SRC ($SRC)." >&2
