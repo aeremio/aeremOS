@@ -10,7 +10,7 @@ Need help, have questions, or want to chat with other users? Join the Discord:
 >
 > **Do NOT attempt to update the kernel on these images.**
  
-AeremOS is a Debian Bookworm (Kernel 6.x) based OS for repurposed Helium (IoT/Rockchip) miner hardware, built to run **Aerem-node** out of the box.
+AeremOS is a Debian Bookworm (Kernel 6.18) based OS for repurposed Helium (IoT/Rockchip) miner hardware, built to run **Aerem-node** out of the box.
  
 This project provides prebuilt AeremOS images and flashing instructions for a range of Helium miner devices based on Rockchip SoCs.
  
