@@ -1,78 +1,33 @@
-# Rock Pi 4B — Clone SD Card to eMMC
+# Rock Pi 4B — Install AeremOS to eMMC
 
-This guide walks through cloning a running SD card install to the onboard eMMC on a Rock Pi 4B, so the board can boot without the SD card.
+> **Warning:** This erases everything on the eMMC.
 
-## Requirements
+> **Stock balena firmware only:** This flasher is for Rock Pi 4B units still running the stock balena firmware on the eMMC. If AeremOS is already on the eMMC, the SD card may not boot.
 
-- Rock Pi 4B with a bootable SD card already running
-- Network access to the board
-- eMMC module installed on the board and larger than the used space on the SD card's rootfs (it can be smaller than the SD card itself)
+**Download:** [aeremOS-Rockpi-Flasher-Edge.img.xz](https://github.com/aeremio/aeremOS/releases/download/1.0/aeremOS-Rockpi-Flasher-Edge.img.xz)
 
-## 1. Boot from the SD card
+1. **Flash the image to an SD card** with [balenaEtcher](https://etcher.balena.io/) (no need to extract the `.xz`), or [with `dd`](#flash-with-dd-linux).
+2. **Insert the SD card** into the powered-off Rock Pi, then plug in the power.
+3. **Let it sit.** The blue LED turns solid while it flashes the eMMC. Do not unplug the power.
+4. **Wait up to 10 minutes**, until the blue LED flashes 3 times over and over again. That means it's done flashing your eMMC.
+5. **Unplug the power and remove the SD card.**
+6. **Plug the power back in** to boot AeremOS.
 
-Boot the Rock Pi 4B from the SD card as usual.
+## Flash with dd (Linux)
 
-## 2. SSH into the unit
-
-```bash
-ssh root@<board-ip>
-```
-
-Default credentials:
-
-- **Username:** `root`
-- **Password:** `1234`
-
-## 3. Download the clone script
+Find your SD card with `lsblk`, then replace `/dev/sdX` with it. Use the whole disk (`/dev/sdX`), not a partition (`/dev/sdX1`). **This erases the disk you name, so double-check it.**
 
 ```bash
-wget https://raw.githubusercontent.com/aeremio/aeremOS/refs/heads/main/scripts/rockpi-sd2emmc.sh
+wget https://github.com/aeremio/aeremOS/releases/download/1.0/aeremOS-Rockpi-Flasher-Edge.img.xz
+xz -dc aeremOS-Rockpi-Flasher-Edge.img.xz | sudo dd of=/dev/sdX bs=4M iflag=fullblock conv=fsync status=progress
 ```
 
-## 4. Make it executable
+## LED status
 
-```bash
-chmod +x rockpi-sd2emmc.sh
-```
-
-## 5. Run the script
-
-```bash
-./rockpi-sd2emmc.sh
-```
-
-The script will:
-
-1. Install the required tools (`dosfstools`) via `apt`.
-2. Verify you're booted from the SD card (`/dev/mmcblk1`) and that the eMMC (`/dev/mmcblk0`) is present and unmounted.
-3. Check that the eMMC has enough free space for the current rootfs usage.
-4. Print the detected SD card and eMMC sizes, plus the boot partition layout, for review.
-5. Prompt for confirmation before touching the eMMC:
-
-   ```
-   This will ERASE /dev/mmcblk0. Type 'yes' to continue:
-   ```
-
-   Type **`yes`** and press Enter to proceed.
-
-6. Copy the idbloader/U-Boot area, partition the eMMC, format boot and root partitions, and `rsync` both filesystems over.
-7. Update UUIDs in `extlinux.conf` and/or `uEnv.txt` (whichever is present) and `fstab` on the eMMC so it boots correctly on its own.
-
-Wait for the script to finish — it prints progress for each copy step and ends with:
-
-```
-Done. Remove SD card and power-cycle to boot from eMMC.
-(RK3399 boot ROM checks SD before eMMC — pull the card to actually test eMMC boot.)
-```
-
-## 6. Boot from eMMC
-
-Power off the board, **remove the SD card**, then power it back on. The RK3399 boot ROM checks the SD card slot before eMMC, so the card must be physically removed to test/confirm an eMMC boot.
-
-## Troubleshooting
-
-| Symptom | Cause |
+| Blue LED | Meaning |
 |---|---|
-| `ERROR: root (...) doesn't match expected SRC` | Not booted from the SD card, or device names differ from `/dev/mmcblk1` |
-| `ERROR: /dev/mmcblk0 not found` | eMMC module not installed/seated, or device name differs — check `lsblk` |
-| `ERROR: rootfs uses ~XMB, only YMB available` | SD card rootfs usage exceeds available eMMC space — free up space on `/` first |
+| Solid | Flashing |
+| 3 quick flashes, pause, repeat | Done |
+| Slow, even blink | Failed. Power off, check the eMMC module is seated, and try again |
+
+If the LED never turns solid, check that the unit still has the stock balena firmware, then reflash the SD card or try a different one.
