@@ -83,8 +83,8 @@ echo "Boot fs: $BOOT_FSTYPE | Root fs: $ROOT_FSTYPE"
 
 mkdir -p /mnt/src_boot
 mountpoint -q /mnt/src_boot && umount /mnt/src_boot
-mount -o ro "${SRC}p1" /mnt/src_boot
-echo "Mounted ${SRC}p1 read-only at /mnt/src_boot"
+mount "${SRC}p1" /mnt/src_boot
+echo "Mounted ${SRC}p1 at /mnt/src_boot"
 
 lsblk "$SRC" "$DST"
 echo "This will ERASE $DST (including its 'boot', 'update', and 'rootfs' partitions)."
@@ -121,7 +121,7 @@ rsync -aHAX --numeric-ids --info=progress2 /mnt/src_boot/ /mnt/dst_boot/
 
 echo "Rsyncing root..."
 rsync -aHAX --numeric-ids --info=progress2 \
-    --exclude={"/dev/*","/proc/*","/sys/*","/tmp/*","/run/*","/mnt/*","/media/*","/lost+found"} \
+    --exclude={"/dev/*","/efi/*","/proc/*","/sys/*","/tmp/*","/run/*","/mnt/*","/media/*","/lost+found"} \
     / /mnt/dst_root/
 
 # --- 4. Fix extlinux.conf: point root= at eMMC's actual rootfs partition, not SD's ---
@@ -159,3 +159,4 @@ fi
 umount /mnt/src_boot /mnt/dst_boot /mnt/dst_root
 
 echo "Done. Remove SD card and power-cycle to boot from eMMC."
+
