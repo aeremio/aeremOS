@@ -91,7 +91,7 @@
     Expected output: `Test Device OK.`
 15. Flash your OS image (this step takes a while — do not interrupt):
 ```
-    sudo rkdeveloptool wl 0 HeltecBookworm.img
+    sudo rkdeveloptool wl 0 aeremOS_1.00_Heltec-htm2808_trixie_edge_7.3.10_minimal.img
 ```
 16. Reset the board by unplugging and replugging power. It should now boot your OS.
 ## Troubleshooting
