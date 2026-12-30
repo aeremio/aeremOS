@@ -34,18 +34,26 @@ Debian 13 (Trixie), kernel 7.3.10.
  
 | Miner | SoC | Boot Method | Image Download | Loader File | Tutorial | Notes |
 |---|---|---|---|---|---|---|
-| Bobcat G280 | PX30 | SD Card | [**Download**](https://github.com/aeremio/aeremOS/releases/download/edge/aeremOS_1.00_Bobcat-280_trixie_edge_7.3.10_minimal.img.xz) | — | [SD](#sd-card-boot-instructions) | |
-| Bobcat G285 | RK3566 | SD Card | [**Download**](https://github.com/aeremio/aeremOS/releases/download/edge/aeremOS_1.00_Bobcat-285_trixie_edge_7.3.10_minimal.img.xz) | — | [SD](#sd-card-boot-instructions) | |
+| Bobcat G280 | PX30 | SD Card / Internal eMMC | [**Download**](https://github.com/aeremio/aeremOS/releases/download/edge/aeremOS_1.00_Bobcat-280_trixie_edge_7.3.10_minimal.img.xz) | — | [SD](#sd-card-boot-instructions) / [SD to eMMC](https://github.com/aeremio/aeremOS/blob/main/instructions/aeremOS-eMMC-Install-Guide.pdf) | Boots from SD ([Optional install to eMMC](https://github.com/aeremio/aeremOS/blob/main/instructions/aeremOS-eMMC-Install-Guide.pdf)) |
+| Bobcat G285 | RK3566 | SD Card / Internal eMMC | [**Download**](https://github.com/aeremio/aeremOS/releases/download/edge/aeremOS_1.00_Bobcat-285_trixie_edge_7.3.10_minimal.img.xz) | — | [SD](#sd-card-boot-instructions) / [SD to eMMC](https://github.com/aeremio/aeremOS/blob/main/instructions/aeremOS-eMMC-Install-Guide.pdf) | Boots from SD ([Optional install to eMMC](https://github.com/aeremio/aeremOS/blob/main/instructions/aeremOS-eMMC-Install-Guide.pdf)) |
 | Bobcat G29x | RK3566 | Internal eMMC | [**Download**](https://github.com/aeremio/aeremOS/releases/download/edge/aeremOS_1.00_Bobcat-29x_trixie_edge_7.3.10_minimal.img.xz) | [Loader](https://github.com/aeremio/aeremOS/blob/main/loader-files/rk356x_spl_loader_ddr1056_v1.10.111.bin) | [290](https://github.com/aeremio/aeremOS/blob/main/instructions/Bobcat-G290-Flashing.md) / [295](https://github.com/aeremio/aeremOS/blob/main/instructions/Bobcat-G295-Flashing.md) | |
 | Panther X2/MerryIOT | RK3566 | SD Card / Internal eMMC | [**Download**](https://github.com/aeremio/aeremOS/releases/download/edge/aeremOS_1.00_Panther-x2_trixie_edge_7.3.10_minimal.img.xz) | [Loader](https://github.com/aeremio/aeremOS/blob/main/loader-files/rk356x_spl_loader_ddr1056_v1.10.111.bin) | [SD](#sd-card-boot-instructions) / [eMMC](https://github.com/aeremio/aeremOS/blob/main/instructions/Pantherx2-MerryIOT-Flashing.md) | Same image for SD and eMMC. Loader is only needed for USB eMMC flashing |
 | Linxdot LD1001 | RK3566 | Internal eMMC | [**Download**](https://github.com/aeremio/aeremOS/releases/download/edge/aeremOS_1.00_Linxdot-rk_trixie_edge_7.3.10_minimal.img.xz) | [Loader](https://github.com/aeremio/aeremOS/blob/main/loader-files/rk356x_spl_loader_ddr1056_v1.10.111.bin) | [eMMC](https://github.com/aeremio/aeremOS/blob/main/instructions/Linxdot-LD1001-Flashing.md) | Board specific, see tutorial |
-| Nebra RockPi (4B) | RK3399 | SD Card / Internal eMMC | [**Download**](https://github.com/aeremio/aeremOS/releases/download/edge/aeremOS_1.00_Rockpi-4b_trixie_current_7.3.10_minimal.img.xz) | [Loader](https://github.com/aeremio/aeremOS/blob/main/loader-files/rk3399_loader_v1.27.126.bin) | [SD](#sd-card-boot-instructions) / [eMMC](https://github.com/aeremio/aeremOS/blob/main/instructions/Rockpi-Flashing.md) | Same image for SD and eMMC. Loader is only needed for USB eMMC flashing |
+| Nebra RockPi (4B) | RK3399 | SD Card / Internal eMMC | [**Download**](https://github.com/aeremio/aeremOS/releases/download/edge/aeremOS_1.00_Rockpi-4b_trixie_current_7.3.10_minimal.img.xz) | [Loader](https://github.com/aeremio/aeremOS/blob/main/loader-files/rk3399_loader_v1.27.126.bin) | [SD](#sd-card-boot-instructions) / [SD to eMMC](https://github.com/aeremio/aeremOS/blob/main/instructions/aeremOS-eMMC-Install-Guide.pdf) / [USB eMMC](https://github.com/aeremio/aeremOS/blob/main/instructions/Rockpi-Flashing.md) | Same image for SD and eMMC. Boot from SD first to install to eMMC. Loader is only needed for USB eMMC flashing |
 | Heltec HT-M2808 | RK3328 | Internal eMMC | [**Download**](https://github.com/aeremio/aeremOS/releases/download/edge/aeremOS_1.00_Heltec-htm2808_trixie_edge_7.3.10_minimal.img.xz) | [Loader](https://github.com/aeremio/aeremOS/blob/main/loader-files/rk3328_loader_ddr333_v1.16.250.bin) | [eMMC](https://github.com/aeremio/aeremOS/blob/main/instructions/Heltec-M2808-Flashing.md) | |
 | Raspberry Pi 4B Gateways | BCM2711 | SD Card | [**Download**](https://github.com/aeremio/aeremOS/releases/download/edge/aeremOS_1.00_Rpi4b_trixie_edge_7.3.10_minimal.img.xz) | — | [SD](#sd-card-boot-instructions) | Pi 4B only. For other Pi models, use [AeremOS](#aeremos-bookworm) |
  
 > **Note:** When following a tutorial, use the image from the table above, even if the tutorial names a different file.
  
-> ⚠️ **Do not use the SD-to-eMMC clone scripts with Edge on the Bobcat G280, Bobcat G285 or Panther X2.** They were written for AeremOS and don't update the Edge boot config, so the eMMC copy won't boot. Run Edge from the SD card, or flash the eMMC over USB on the Panther X2.
+### Install from SD Card to eMMC
+ 
+Applies to: **Bobcat G280, Bobcat G285, Nebra RockPi**
+ 
+1. Boot Edge from the SD card.
+2. Run `sudo aeremos-config` and follow the [eMMC Install Guide (PDF)](https://github.com/aeremio/aeremOS/blob/main/instructions/aeremOS-eMMC-Install-Guide.pdf).
+3. Shut down, remove the SD card, then power the device back on.
+ 
+> ⚠️ **This erases everything on the eMMC.** Use `aeremos-config`, not the older `*-sd2emmc.sh` scripts. Those were written for AeremOS (Bookworm) and don't update the Edge boot config, so the eMMC copy won't boot.
  
 ---
  
