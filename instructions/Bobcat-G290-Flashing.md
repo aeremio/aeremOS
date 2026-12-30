@@ -99,7 +99,7 @@ After opening the case of your Bobcat, compare the board photo above with your u
     Expected output: `Test Device OK.`
 15. Flash your OS image (this step takes a while — do not interrupt):
 ```
-    sudo rkdeveloptool wl 0 /path/to/your_os.img
+    sudo rkdeveloptool wl 0 /path/to/Bobcat-29x_trixie_edge_7.3.10_minimal.img
 ```
 16. Reset the board by unplugging and replugging power. It should now boot your OS.
 ## Troubleshooting
